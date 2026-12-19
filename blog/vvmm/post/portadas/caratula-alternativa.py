@@ -4,6 +4,7 @@ import os
 from dotenv import load_dotenv
 import urllib.parse
 import json
+MB_WS = os.environ.get("MB_BASE_URL", "http://127.0.0.1:8800/ws/2")  # mb_proxy (~/gits/pollo/mb_proxy)
 
 # Cargar variables de entorno
 load_dotenv()
@@ -47,7 +48,7 @@ def buscar_portada_musicbrainz(artista, album):
         print(f"  → Buscando '{artista} - {album}' en MusicBrainz...")
         
         # Buscar releases
-        url = "https://musicbrainz.org/ws/2/release/"
+        url = MB_WS + "/release/"
         params = {
             'query': f'artist:"{artista}" AND release:"{album}"',
             'fmt': 'json',
@@ -55,7 +56,7 @@ def buscar_portada_musicbrainz(artista, album):
         }
         
         headers = {'User-Agent': 'PortadaDownloader/1.0 (tu-email@ejemplo.com)'}
-        response = requests.get(url, params=params, headers=headers, timeout=15)
+        response = requests.get(url, params=params, headers=headers, timeout=300)  # mb_proxy: puede esperar turno en la cola
         
         if response.status_code == 200:
             data = response.json()

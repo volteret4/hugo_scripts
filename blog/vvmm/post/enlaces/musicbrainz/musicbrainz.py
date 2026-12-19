@@ -12,10 +12,12 @@
 
 import requests
 import sys
+import os
+MB_WS = os.environ.get("MB_BASE_URL", "http://127.0.0.1:8800/ws/2")  # mb_proxy (~/gits/pollo/mb_proxy)
 
 def buscar_album(artist, album):
     # URL base de la API de MusicBrainz
-    base_url = "https://musicbrainz.org/ws/2/"
+    base_url = MB_WS + "/"
     # Parámetros de búsqueda
     params = {
         "query": f'artist:"{artist}" AND release:"{album}"',

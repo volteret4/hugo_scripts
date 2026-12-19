@@ -50,6 +50,8 @@ class LastFMDatabaseLoader:
             "1.0",
             os.getenv('CONTACT_EMAIL', 'your@email.com')
         )
+        mb.set_hostname(os.environ.get("MB_PROXY", "127.0.0.1:8800"), use_https=False)  # mb_proxy
+        mb.set_rate_limit(False)  # el ritmo lo pone el proxy
         
         # Discogs
         self.discogs_token = os.getenv('DISCOGS_TOKEN')

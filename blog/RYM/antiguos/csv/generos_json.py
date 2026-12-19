@@ -35,6 +35,8 @@ class GenreFetcher:
         self.discogs = discogs_client.Client('GenreFetcher/1.0', user_token=DISCOGS_TOKEN)
         
         musicbrainzngs.set_useragent("MyMusicApp", "0.1", "your@email.com")
+        musicbrainzngs.set_hostname(os.environ.get("MB_PROXY", "127.0.0.1:8800"), use_https=False)  # mb_proxy
+        musicbrainzngs.set_rate_limit(False)  # el ritmo lo pone el proxy
         
         # Cache setup
         self.cache = {}

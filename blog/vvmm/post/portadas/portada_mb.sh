@@ -30,7 +30,7 @@ get_mbid() {
 
     echo "Buscando MBID para $artist - $album..."
     query=$(echo "artist:$artist release:$album" | sed 's/ /%20/g')
-    mbid=$(curl -s "https://musicbrainz.org/ws/2/release/?query=$query&fmt=json" | jq -r '.releases[0].id')
+    mbid=$(curl -s --max-time 300 "${MB_BASE_URL:-http://127.0.0.1:8800/ws/2}/release/?query=$query&fmt=json" | jq -r '.releases[0].id')
 
     if [ -z "$mbid" ] || [ "$mbid" == "null" ]; then
         echo "No se encontró el álbum en MusicBrainz"
