@@ -56,7 +56,7 @@ def buscar_portada_musicbrainz(artista, album):
         }
         
         headers = {'User-Agent': 'PortadaDownloader/1.0 (tu-email@ejemplo.com)'}
-        response = requests.get(url, params=params, headers=headers, timeout=300)  # mb_proxy: puede esperar turno en la cola
+        response = requests.get(url, params=params, headers=headers, timeout=600)  # mb_proxy: puede esperar turno en la cola
         
         if response.status_code == 200:
             data = response.json()
