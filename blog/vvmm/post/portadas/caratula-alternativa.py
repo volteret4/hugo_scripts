@@ -1,7 +1,10 @@
 import requests
 import argparse
 import os
-from dotenv import load_dotenv
+try:
+    from sopsdotenv import load_dotenv  # .env en claro o cifrado con sops
+except ImportError:
+    from dotenv import load_dotenv
 import urllib.parse
 import json
 MB_WS = os.environ.get("MB_BASE_URL", "http://127.0.0.1:8800/ws/2")  # mb_proxy (~/gits/pollo/mb_proxy)
