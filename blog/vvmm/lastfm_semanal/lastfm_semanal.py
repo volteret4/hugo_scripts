@@ -2,7 +2,10 @@
 import requests
 import json
 from datetime import datetime, timedelta
-from dotenv import load_dotenv
+try:
+    from sopsdotenv import load_dotenv  # .env en claro o cifrado con sops
+except ImportError:
+    from dotenv import load_dotenv
 import os
 
 load_dotenv()

@@ -20,7 +20,10 @@ import os
 from pathlib import Path
 import subprocess
 import json
-from dotenv import load_dotenv
+try:
+    from sopsdotenv import load_dotenv  # .env en claro o cifrado con sops
+except ImportError:
+    from dotenv import load_dotenv
 import spotipy
 from spotipy.oauth2 import SpotifyOAuth
 
