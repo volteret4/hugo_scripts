@@ -12,7 +12,12 @@ weekly_script_ran=false
 
 
 # Telegram Bot Configuration
-source /home/pepe/Scripts/hugo_scripts/blog/RYM/.env
+# (en claro si existe; si no, el cifrado con sops)
+if [ -f "$RYM_SCRIPTS/.env" ]; then
+    source "$RYM_SCRIPTS/.env"
+else
+    eval "$(sops -d "$RYM_SCRIPTS/.encrypted.env")"
+fi
 
 # Activate Python virtual environment
 source "$HOME/Scripts/python-env/bin/activate"

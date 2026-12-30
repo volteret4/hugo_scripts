@@ -15,7 +15,10 @@
 
 import spotipy
 from spotipy.oauth2 import SpotifyOAuth
-from dotenv import load_dotenv
+try:
+    from sopsdotenv import load_dotenv  # .env en claro o cifrado con sops
+except ImportError:
+    from dotenv import load_dotenv
 import os
 
 # Cargar las variables de entorno desde el archivo .env

@@ -2,7 +2,10 @@ import os
 import shutil
 from datetime import datetime
 import discogs_client
-from dotenv import load_dotenv
+try:
+    from sopsdotenv import load_dotenv  # .env en claro o cifrado con sops
+except ImportError:
+    from dotenv import load_dotenv
 import subprocess
 
 def formatear_nombre_archivo(artista, album):

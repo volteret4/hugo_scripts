@@ -1,6 +1,9 @@
 import requests
 from collections import defaultdict
-from dotenv import load_dotenv
+try:
+    from sopsdotenv import load_dotenv  # .env en claro o cifrado con sops
+except ImportError:
+    from dotenv import load_dotenv
 import os
 import sys
 import time

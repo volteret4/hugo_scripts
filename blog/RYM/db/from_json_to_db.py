@@ -10,7 +10,10 @@ from urllib.parse import quote
 import base64
 import os
 import musicbrainzngs as mb
-from dotenv import load_dotenv
+try:
+    from sopsdotenv import load_dotenv  # .env en claro o cifrado con sops
+except ImportError:
+    from dotenv import load_dotenv
 
 load_dotenv()
 

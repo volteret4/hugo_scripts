@@ -18,13 +18,16 @@
 
 ARTIST="${1}"
 ALBUM="${2}"
-LASTFM_APIKEY="$(cat $HOME/Scripts/hugo_scripts/blog/vvmm/post/enlaces/lastfm/.env)"
+# La clave es LASTFM_APIKEY de enlaces/.env (en claro si existe; si no, el cifrado con sops)
+ENLACES="$HOME/Scripts/hugo_scripts/blog/vvmm/post/enlaces"
+LASTFM_APIKEY="$({ if [ -f "$ENLACES/.env" ]; then cat "$ENLACES/.env"; else sops -d "$ENLACES/.encrypted.env"; fi; } \
+    | sed -nE 's/^LASTFM_APIKEY *= *"?([^"]*)"?.*/\1/p' | head -1)"
 
 # Verifica que los parámetros no estén vacíos
 if [ -z "$ARTIST" ] || [ -z "$ALBUM" ]; then
     echo "Por favor, proporciona un nombre de artista y álbum."
     exit 1
-elif [ -z "LASTFM_APIKEY" ]; then
+elif [ -z "$LASTFM_APIKEY" ]; then
     echo "Error con la api de Lastfm"
     exit 1
 fi

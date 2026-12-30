@@ -16,7 +16,10 @@
 
 import requests
 import sys
-from dotenv import load_dotenv
+try:
+    from sopsdotenv import load_dotenv  # .env en claro o cifrado con sops
+except ImportError:
+    from dotenv import load_dotenv
 import os
 
 # Acceder a las variables de entorno

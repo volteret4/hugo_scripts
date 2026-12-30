@@ -24,7 +24,10 @@ from collections import defaultdict
 import statistics
 import argparse
 from itertools import combinations
-from dotenv import load_dotenv
+try:
+    from sopsdotenv import load_dotenv  # .env en claro o cifrado con sops
+except ImportError:
+    from dotenv import load_dotenv
 import sys
 
 load_dotenv()
