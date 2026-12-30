@@ -17,7 +17,7 @@ class LastFMWeeklyListenings:
         """
         self.username = username
         self.api_key = api_key
-        self.base_url = "http://ws.audioscrobbler.com/2.0/"
+        self.base_url = os.environ.get("LASTFM_API_URL", "http://192.168.1.133:8770/2.0/")
     
     def get_weekly_albums(self, limit=10):
         """

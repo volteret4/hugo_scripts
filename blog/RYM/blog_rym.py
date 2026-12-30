@@ -11,7 +11,7 @@ load_dotenv()
 
 # Tu API key de Last.fm
 API_KEY = os.getenv('LASTFM_API_KEY')
-BASE_URL = "http://ws.audioscrobbler.com/2.0/"
+BASE_URL = os.environ.get("LASTFM_API_URL", "http://192.168.1.133:8770/2.0/")
 fecha_actual = datetime.now()
 fecha_formateada = fecha_actual.strftime("%d-%m-%Y")
 filename="/home/pepe/hugo/web/rym/lastfm_weekly_stats.md"
@@ -36,7 +36,7 @@ class LastFMStats:
     def __init__(self, api_key, usernames):
         self.api_key = api_key
         self.usernames = usernames
-        self.base_url = "http://ws.audioscrobbler.com/2.0/"
+        self.base_url = os.environ.get("LASTFM_API_URL", "http://192.168.1.133:8770/2.0/")
         self.week_ago = int((datetime.now() - timedelta(days=7)).timestamp())
 
     def _make_request(self, method, username, params=None):

@@ -148,7 +148,7 @@ def buscar_portada_lastfm(artista, album):
     try:
         print(f"  → Buscando '{artista} - {album}' en Last.fm...")
         
-        url = "http://ws.audioscrobbler.com/2.0/"
+        url = os.environ.get("LASTFM_API_URL", "http://192.168.1.133:8770/2.0/")
         params = {
             'method': 'album.getinfo',
             'api_key': LASTFM_API_KEY,

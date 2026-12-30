@@ -31,7 +31,7 @@ fi
 
 
 # URL de la API de Last.fm para obtener información del álbum
-API_URL="http://ws.audioscrobbler.com/2.0/?method=album.getinfo&album=$ALBUM&artist=$ARTIST&api_key=$LASTFM_APIKEY&format=json"
+API_URL="http://192.168.1.133:8770/2.0/?method=album.getinfo&album=$ALBUM&artist=$ARTIST&api_key=$LASTFM_APIKEY&format=json"
 
 # Realiza la solicitud a la API de Last.fm
 response=$(curl -s "$API_URL")
